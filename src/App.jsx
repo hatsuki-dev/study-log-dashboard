@@ -31,11 +31,11 @@ function App() {
 
   useEffect(() => {
 
-    fetch("http://127.0.0.1:8000/logs")
+    fetch("https://study-log-api.onrender.com/logs")
       .then(res => res.json())
       .then(data => setLogs(data))
 
-    fetch("http://127.0.0.1:8000/logs/total-time")
+    fetch("https://study-log-api.onrender.com/logs/total-time")
       .then(res => res.json())
       .then(data => setTotalTime(data.total_time))
 
@@ -52,7 +52,7 @@ function App() {
       tag: "study"
     }
 
-    await fetch("http://127.0.0.1:8000/logs", {
+    await fetch("https://study-log-api.onrender.com/logs", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -60,7 +60,7 @@ function App() {
       body: JSON.stringify(newLog)
     })
 
-    const res = await fetch("http://127.0.0.1:8000/logs")
+    const res = await fetch("https://study-log-api.onrender.com/logs")
     const data = await res.json()
     setLogs(data)
   }
@@ -68,11 +68,11 @@ function App() {
   // 削除
   const deleteLog = async (id) => {
 
-    await fetch(`http://127.0.0.1:8000/logs/${id}`, {
+    await fetch(`https://study-log-api.onrender.com/logs/${id}`, {
       method: "DELETE"
     })
 
-    const res = await fetch("http://127.0.0.1:8000/logs")
+    const res = await fetch("https://study-log-api.onrender.com/logs")
     const data = await res.json()
     setLogs(data)
   }
@@ -88,7 +88,7 @@ function App() {
       tag: "study"
     }
 
-    await fetch(`http://127.0.0.1:8000/logs/${id}`, {
+    await fetch(`https://study-log-api.onrender.com/logs/${id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json"
@@ -96,7 +96,7 @@ function App() {
       body: JSON.stringify(updatedLog)
     })
 
-    const res = await fetch("http://127.0.0.1:8000/logs")
+    const res = await fetch("https://study-log-api.onrender.com/logs")
     const data = await res.json()
 
     setLogs(data)
