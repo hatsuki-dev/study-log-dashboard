@@ -1,16 +1,97 @@
-# React + Vite
+# Study Log Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Reactで作成した学習ログダッシュボードです。
+FastAPIで作成したバックエンドAPIと連携し、学習時間の記録と可視化を行います。
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 機能
 
-## React Compiler
+* 学習ログ追加
+* 学習ログ編集
+* 学習ログ削除
+* 総学習時間表示
+* 学習時間グラフ表示
+* 学習ログ一覧表示
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 使用技術
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Frontend
+
+* React
+* JavaScript
+* Chart.js
+
+### Backend API
+
+* FastAPI
+* Python
+* SQLite
+
+---
+
+## アプリ構成
+
+Frontend
+React
+
+↓
+
+Backend
+FastAPI
+
+↓
+
+Database
+SQLite
+
+---
+
+## 起動方法
+
+### フロントエンド
+
+```bash
+npm install
+npm run dev
+```
+
+ブラウザで開く
+
+```
+http://localhost:5173
+```
+
+---
+
+### バックエンド
+
+別のターミナルで
+
+```bash
+uvicorn main:app --reload
+```
+
+```
+http://127.0.0.1:8000
+```
+
+---
+
+## API
+
+このアプリは以下のバックエンドAPIを使用しています。
+
+Study Log API
+(GET /logs, POST /logs, PUT /logs/{id}, DELETE /logs/{id})
+
+---
+
+## 今後の予定
+
+* 週間学習時間グラフ
+* 学習継続日数（streak）
+* タグ別学習分析
+* AIによる学習アドバイス
